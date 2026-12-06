@@ -30,7 +30,9 @@ after('deploy:failed', 'deploy:unlock');
 // Migració de BBDD abans de l'enllaç simbòlic
 before('deploy:symlink', 'artisan:migrate');
 
-// DIRECTIVA TEMPORAL PER AL PRIMER DESPLEGAMENT (sense .env)
-task('artisan:migrate', function () {
-    writeln('Skipping artisan:migrate');
+task('reload:php-fpm', function () {
+    run('sudo /etc/init.d/php8.5-fpm restart');
 });
+
+after('deploy', 'reload:php-fpm');
+
